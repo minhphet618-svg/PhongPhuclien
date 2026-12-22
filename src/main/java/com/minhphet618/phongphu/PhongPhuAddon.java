@@ -6,6 +6,7 @@ import meteordevelopment.meteorclient.addons.MeteorAddon;
 import meteordevelopment.meteorclient.systems.modules.Category;
 import meteordevelopment.meteorclient.systems.modules.Modules;
 import org.slf4j.Logger;
+import com.minhphet618.phongphu.modules.TuNapAnchor;
 
 public class PhongPhuAddon extends MeteorAddon {
     public static final Logger LOG = LogUtils.getLogger();
@@ -14,6 +15,7 @@ public class PhongPhuAddon extends MeteorAddon {
     @Override
     public void onInitialize() {
         LOG.info("Initializing PhongPhu Client");
+        Modules.get().add(new TuNapAnchor());
     }
 
     @Override
