@@ -23,13 +23,13 @@ repositories {
 }
 
 dependencies {
-    // Fabric
     minecraft(libs.minecraft)
     mappings(variantOf(libs.yarn) { classifier("v2") })
-    implementation(libs.fabric.loader)
 
-    // Meteor
-    implementation(libs.meteor.client)
+    // Meteor is published in intermediary mappings; Loom must remap it
+    // into the named namespace used by this addon at compile time.
+    modImplementation(libs.meteor.client)
+    modImplementation(libs.fabric.loader)
 }
 
 java {
