@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "phongphu-client",
+  "version": "${version}",
+  "name": "PhongPhu Client",
+  "description": "Client-side terrain recommendations based on already loaded chunks.",
+  "authors": [
+    "minhphet618-svg"
+  ],
+  "contact": {
+    "sources": "https://github.com/minhphet618-svg/PhongPhuclien"
+  },
+  "environment": "client",
+  "entrypoints": {
+    "meteor": [
+      "com.minhphet618.phongphu.PhongPhuAddon"
+    ]
+  },
+  "custom": {
+    "meteor-client:color": "77,63,103",
+    "modmenu": {
+      "parent": {
+        "id": "meteor-client"
+      }
+    }
+  },
+  "depends": {
+    "java": ">=${jdk_version}",
+    "minecraft": "${minecraft_version}",
+    "meteor-client": "*"
+  }
+}
