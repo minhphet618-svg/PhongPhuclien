@@ -1,6 +1,5 @@
 package com.minhphet618.phongphu;
 
-import com.minhphet618.phongphu.modules.BaseFinder;
 import com.mojang.logging.LogUtils;
 import meteordevelopment.meteorclient.addons.GithubRepo;
 import meteordevelopment.meteorclient.addons.MeteorAddon;
@@ -15,7 +14,6 @@ public class PhongPhuAddon extends MeteorAddon {
     @Override
     public void onInitialize() {
         LOG.info("Initializing PhongPhu Client");
-        Modules.get().add(new BaseFinder());
     }
 
     @Override
