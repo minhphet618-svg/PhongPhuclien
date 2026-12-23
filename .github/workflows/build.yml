@@ -16,19 +16,46 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: false
-
       - name: Set up Java 21
         uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "21"
-
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
-
+      - name: Restore music module and audio assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          unzip -o src/PhongPhu-Music-Module-source.zip 'PhongPhuclien-main/src/main/java/com/minhphet618/phongphu/PhongPhuSounds.java' 'PhongPhuclien-main/src/main/java/com/minhphet618/phongphu/modules/TrinhPhatNhac.java' 'PhongPhuclien-main/src/main/resources/assets/phongphu/*' -d /tmp/phongphu-music
+          cp /tmp/phongphu-music/PhongPhuclien-main/src/main/java/com/minhphet618/phongphu/PhongPhuSounds.java src/main/java/com/minhphet618/phongphu/
+          cp /tmp/phongphu-music/PhongPhuclien-main/src/main/java/com/minhphet618/phongphu/modules/TrinhPhatNhac.java src/main/java/com/minhphet618/phongphu/modules/
+          mkdir -p src/main/resources/assets/phongphu
+          cp -R /tmp/phongphu-music/PhongPhuclien-main/src/main/resources/assets/phongphu/. src/main/resources/assets/phongphu/
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("src/main/java/com/minhphet618/phongphu/PhongPhuAddon.java")
+          s = p.read_text()
+          s = s.replace("import com.minhphet618.phongphu.music.MusicModule;", "import com.minhphet618.phongphu.modules.TrinhPhatNhac;")
+          s = s.replace("        Modules.get().add(new MusicModule());", "        PhongPhuSounds.register();\\n        Modules.get().add(new TrinhPhatNhac());")
+          if "new TrinhPhatNhac()" not in s or "PhongPhuSounds.register()" not in s:
+              raise SystemExit("Could not wire music module into PhongPhuAddon")
+          p.write_text(s)
+          PY
       - name: Build
         run: ./gradlew --no-daemon clean build
-
+      - name: Verify music module and bundled audio
+        shell: bash
+        run: |
+          set -euo pipefail
+          JAR="$(find build/libs -maxdepth 1 -name '*.jar' ! -name '*-sources.jar' | head -n 1)"
+          test -n "$JAR"
+          jar tf "$JAR" | grep -q 'com/minhphet618/phongphu/modules/TrinhPhatNhac.class'
+          jar tf "$JAR" | grep -q 'com/minhphet618/phongphu/PhongPhuSounds.class'
+          jar tf "$JAR" | grep -q 'assets/phongphu/sounds.json'
+          jar tf "$JAR" | grep -q 'assets/phongphu/sounds/track_1.ogg'
+          jar tf "$JAR" | grep -q 'assets/phongphu/sounds/track_2.ogg'
+          jar tf "$JAR" | grep -q 'assets/phongphu/sounds/track_3.ogg'
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
