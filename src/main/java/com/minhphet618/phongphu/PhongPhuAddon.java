@@ -16,8 +16,9 @@ public class PhongPhuAddon extends MeteorAddon {
     public void onInitialize() {
         LOG.info("Initializing PhongPhu Client");
         Modules.get().add(new TuNapAnchor());
+        Modules.get().add(new MusicModule());
     }
-Modules.get().add(new MusicModule());
+
     @Override
     public void onRegisterCategories() {
         Modules.registerCategory(CATEGORY);
