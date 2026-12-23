@@ -1,23 +1,22 @@
 # PhongPhu Client
 
-Addon client-side cho Meteor Client, nhắm Minecraft **1.21.11**, Fabric Loader **0.18.2** và Java **21**.
+Addon client-side cho Meteor Client, mục tiêu Minecraft **1.21.11**, Fabric và Java **21**.
 
-## Base Finder
+## Module hiện có
 
-`Base Finder` đánh dấu chunk có địa hình tương đối bằng phẳng, ít nước là **đề xuất**; chunk quá gồ ghề hoặc nhiều nước là **nên tránh**. Module chỉ dùng chunk đã được client tải, không dò dữ liệu server chưa gửi và không nhận diện căn cứ/người chơi.
+- **Tự Nạp Anchor**: nhận diện Respawn Anchor đang được ngắm; tìm Glowstone trong hotbar để nạp; có cài đặt phạm vi phát hiện người chơi, độ trễ thao tác và khoảng cách an toàn.
+- Các module khác chỉ được xem là hoàn tất khi đã có mã nguồn hoạt động và build kiểm tra thành công.
 
-Trong Meteor GUI, bật hoặc tắt module **Base Finder** ở nhóm **PhongPhu**. Settings cho phép chỉnh chu kỳ quét, độ chênh cao tối đa, ngưỡng nước và khoảng cách/màu hiển thị. Giao diện cấu hình sử dụng giao diện tối mặc định của Meteor với màu nhấn tím trầm.
-
-## Build và cài đặt
+## Build
 
 ```bash
 ./gradlew clean build
 ```
 
-JAR đầu ra: `build/libs/phongphu-client-1.0.0.jar`. Chép JAR vào thư mục `mods` cùng với Meteor Client và Fabric Loader tương thích Minecraft 1.21.11.
+JAR được tạo trong `build/libs/`. Cài JAR vào thư mục `mods` cùng Fabric Loader, Fabric API và Meteor Client đúng phiên bản Minecraft 1.21.11.
 
-GitHub Actions tự build khi push hoặc mở pull request. Tải JAR tại **Actions → Build PhongPhu Client → chọn lần chạy thành công → Artifacts**.
+GitHub Actions sẽ build khi có commit mới. Chỉ sử dụng JAR từ lần chạy Actions có trạng thái **success**.
 
 ## Phát triển
 
-Xem [AGENTS.md](AGENTS.md) để biết phiên bản bắt buộc, phạm vi dữ liệu Base Finder, quy tắc code và các bước kiểm tra.
+Giữ Java 21 và Minecraft 1.21.11. Trước khi bàn giao, phải chạy build và kiểm tra JAR đầu ra; không đánh dấu hoàn tất nếu Actions thất bại.
