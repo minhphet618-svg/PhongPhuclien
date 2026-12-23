@@ -1,12 +1,12 @@
 package com.minhphet618.phongphu;
-import com.minhphet618.phongphu.music.MusicModule;
+
 import com.mojang.logging.LogUtils;
+import com.minhphet618.phongphu.modules.TrinhPhatNhac;
 import meteordevelopment.meteorclient.addons.GithubRepo;
 import meteordevelopment.meteorclient.addons.MeteorAddon;
 import meteordevelopment.meteorclient.systems.modules.Category;
 import meteordevelopment.meteorclient.systems.modules.Modules;
 import org.slf4j.Logger;
-import com.minhphet618.phongphu.modules.TuNapAnchor;
 
 public class PhongPhuAddon extends MeteorAddon {
     public static final Logger LOG = LogUtils.getLogger();
@@ -15,8 +15,8 @@ public class PhongPhuAddon extends MeteorAddon {
     @Override
     public void onInitialize() {
         LOG.info("Initializing PhongPhu Client");
-        Modules.get().add(new TuNapAnchor());
-        Modules.get().add(new MusicModule());
+        PhongPhuSounds.register();
+        Modules.get().add(new TrinhPhatNhac());
     }
 
     @Override
