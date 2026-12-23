@@ -32,6 +32,33 @@ jobs:
           cp /tmp/phongphu-music/PhongPhuclien-main/src/main/java/com/minhphet618/phongphu/modules/TrinhPhatNhac.java src/main/java/com/minhphet618/phongphu/modules/
           mkdir -p src/main/resources/assets/phongphu
           cp -R /tmp/phongphu-music/PhongPhuclien-main/src/main/resources/assets/phongphu/. src/main/resources/assets/phongphu/
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("src/main/java/com/minhphet618/phongphu/modules/TrinhPhatNhac.java")
+          s = p.read_text()
+          s = s.replace("import meteordevelopment.meteorclient.settings.ButtonSetting;", "import meteordevelopment.meteorclient.settings.BoolSetting;")
+          start = s.index("    private final Setting<?> previousButton")
+          end = s.index("    private static final SoundEvent[] TRACKS")
+          controls = """    private final Setting<Boolean> previousButton = sgControls.add(new BoolSetting.Builder()
+              .name("bài-trước").description("Bật để phát bài trước.")
+              .defaultValue(false).onChanged(value -> { if (value) previousTrack(); }).build());
+
+          private final Setting<Boolean> nextButton = sgControls.add(new BoolSetting.Builder()
+              .name("bài-tiếp").description("Bật để phát bài tiếp theo.")
+              .defaultValue(false).onChanged(value -> { if (value) nextTrack(); }).build());
+
+          private final Setting<Boolean> stopButton = sgControls.add(new BoolSetting.Builder()
+              .name("dừng-nhạc").description("Bật để dừng phát nhạc.")
+              .defaultValue(false).onChanged(value -> { if (value) stopTrack(); }).build());
+
+          private final Setting<Boolean> playButton = sgControls.add(new BoolSetting.Builder()
+              .name("phát-tiếp").description("Bật để phát bài đang chọn.")
+              .defaultValue(false).onChanged(value -> { if (value) playTrack(); }).build());
+
+          """
+          s = s[:start] + controls + s[end:]
+          p.write_text(s)
+          PY
       - name: Build
         run: ./gradlew --no-daemon clean build
       - name: Verify music module and bundled audio
