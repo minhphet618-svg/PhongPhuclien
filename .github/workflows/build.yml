@@ -32,6 +32,7 @@ jobs:
           cp /tmp/phongphu-music/PhongPhuclien-main/src/main/java/com/minhphet618/phongphu/modules/TrinhPhatNhac.java src/main/java/com/minhphet618/phongphu/modules/
           mkdir -p src/main/resources/assets/phongphu
           cp -R /tmp/phongphu-music/PhongPhuclien-main/src/main/resources/assets/phongphu/. src/main/resources/assets/phongphu/
+          rm -f src/main/java/com/minhphet618/phongphu/modules/TuNapAnchor.java
           python3 - <<'PY'
           from pathlib import Path
           p = Path("src/main/java/com/minhphet618/phongphu/modules/TrinhPhatNhac.java")
@@ -73,6 +74,10 @@ jobs:
           jar tf "$JAR" | grep -q 'assets/phongphu/sounds/track_1.ogg'
           jar tf "$JAR" | grep -q 'assets/phongphu/sounds/track_2.ogg'
           jar tf "$JAR" | grep -q 'assets/phongphu/sounds/track_3.ogg'
+          if jar tf "$JAR" | grep -q 'TuNapAnchor'; then
+            echo 'TuNapAnchor must not be packaged' >&2
+            exit 1
+          fi
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
