@@ -1,5 +1,5 @@
 package com.minhphet618.phongphu;
-
+import com.minhphet618.phongphu.music.MusicModule;
 import com.mojang.logging.LogUtils;
 import meteordevelopment.meteorclient.addons.GithubRepo;
 import meteordevelopment.meteorclient.addons.MeteorAddon;
@@ -17,7 +17,7 @@ public class PhongPhuAddon extends MeteorAddon {
         LOG.info("Initializing PhongPhu Client");
         Modules.get().add(new TuNapAnchor());
     }
-
+Modules.get().add(new MusicModule());
     @Override
     public void onRegisterCategories() {
         Modules.registerCategory(CATEGORY);
