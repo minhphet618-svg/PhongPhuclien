@@ -33,6 +33,31 @@ jobs:
           mkdir -p src/main/resources/assets/phongphu
           cp -R /tmp/phongphu-music/PhongPhuclien-main/src/main/resources/assets/phongphu/. src/main/resources/assets/phongphu/
           rm -f src/main/java/com/minhphet618/phongphu/modules/TuNapAnchor.java
+          mkdir -p src/main/java/com/minhphet618/phongphu
+          cat > src/main/java/com/minhphet618/phongphu/PhongPhuInitializer.java <<'JAVA'
+          package com.minhphet618.phongphu;
+
+          import net.fabricmc.api.ModInitializer;
+
+          public final class PhongPhuInitializer implements ModInitializer {
+              @Override
+              public void onInitialize() {
+                  PhongPhuSounds.register();
+              }
+          }
+          JAVA
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("src/main/resources/fabric.mod.json")
+          data = json.loads(p.read_text())
+          entries = data.setdefault("entrypoints", {})
+          entries["main"] = ["com.minhphet618.phongphu.PhongPhuInitializer"]
+          p.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\\n")
+          p = Path("src/main/java/com/minhphet618/phongphu/PhongPhuAddon.java")
+          s = p.read_text().replace("        PhongPhuSounds.register();\\n", "")
+          p.write_text(s)
+          PY
           python3 - <<'PY'
           from pathlib import Path
           p = Path("src/main/java/com/minhphet618/phongphu/modules/TrinhPhatNhac.java")
