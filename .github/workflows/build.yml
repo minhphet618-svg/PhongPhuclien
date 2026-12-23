@@ -32,16 +32,6 @@ jobs:
           cp /tmp/phongphu-music/PhongPhuclien-main/src/main/java/com/minhphet618/phongphu/modules/TrinhPhatNhac.java src/main/java/com/minhphet618/phongphu/modules/
           mkdir -p src/main/resources/assets/phongphu
           cp -R /tmp/phongphu-music/PhongPhuclien-main/src/main/resources/assets/phongphu/. src/main/resources/assets/phongphu/
-          python3 - <<'PY'
-          from pathlib import Path
-          p = Path("src/main/java/com/minhphet618/phongphu/PhongPhuAddon.java")
-          s = p.read_text()
-          s = s.replace("import com.minhphet618.phongphu.music.MusicModule;", "import com.minhphet618.phongphu.modules.TrinhPhatNhac;")
-          s = s.replace("        Modules.get().add(new MusicModule());", "        PhongPhuSounds.register();\\n        Modules.get().add(new TrinhPhatNhac());")
-          if "new TrinhPhatNhac()" not in s or "PhongPhuSounds.register()" not in s:
-              raise SystemExit("Could not wire music module into PhongPhuAddon")
-          p.write_text(s)
-          PY
       - name: Build
         run: ./gradlew --no-daemon clean build
       - name: Verify music module and bundled audio
