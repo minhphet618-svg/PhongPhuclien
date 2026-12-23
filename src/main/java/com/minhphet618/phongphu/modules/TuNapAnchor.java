@@ -15,6 +15,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Items;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.world.World;
 
 public class TuNapAnchor extends Module {
     private final SettingGroup sgGeneral = settings.getDefaultGroup();
@@ -84,14 +85,14 @@ public class TuNapAnchor extends Module {
         if (autoTrigger.get() && !hasNearbyPlayer(blockHit)) return;
 
         boolean fullyCharged = state.get(RespawnAnchorBlock.CHARGES) >= 4;
-        boolean inExplosiveDimension = !mc.world.getDimension().respawnAnchorWorks();
-        double selfDistance = mc.player.getPos().distanceTo(blockHit.getBlockPos().toCenterPos());
+        boolean inExplosiveDimension = !mc.world.getRegistryKey().equals(World.NETHER);
+        double selfDistance = Math.sqrt(mc.player.squaredDistanceTo(blockHit.getBlockPos().toCenterPos()));
 
         if (fullyCharged && inExplosiveDimension && safetyCheck.get()
             && selfDistance < safeDistance.get()) return;
 
         long now = mc.world.getTime();
-        if (now - lastActionTick < actionDelay.get()) return;
+        if (lastActionTick != Long.MIN_VALUE && now - lastActionTick < actionDelay.get()) return;
 
         if (fullyCharged) {
             if (inExplosiveDimension) {
